@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ソウル旅行のしおり</title>
+<meta name="theme-color" content="#1d3a8a">
+<meta name="description" content="2027年2月 ソウル3泊4日の旅のしおり">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ソウル旅">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE everyday travel, light and friendly
+   IDEA a pocket travel booklet with ticket stubs, like an airline boarding pass meets a Seoul subway card
+   PICTURE a snowy Seoul skyline with Namsan Tower at dusk, full width under the title
+   COLOUR white ground, taegeuk blue #1d3a8a dominant, red #d7263d accent, pale sky #e8eefb support
+   TYPE Zen Maru Gothic for everything, weights 900/700/500
+   LAYOUT title, picture band, three ticket chips; then checklist, day cards in a 2-col grid (1 col on phone), small info tiles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1323);--ink:light-dark(#14213d,#eef2fb);--sub:light-dark(#4b5876,#a9b5cf);--blue:light-dark(#1d3a8a,#7f9cf0);--red:light-dark(#d7263d,#ff6b7c);--sky:light-dark(#e8eefb,#16213b);--line:light-dark(#d4dcef,#2a3657);--card:light-dark(#ffffff,#111a30)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:900;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-size:17px;font-weight:700;color:var(--sub);margin-top:8px;letter-spacing:0}
+h2{font-size:clamp(22px,4vw,28px);margin:0 0 14px;font-weight:900;display:flex;align-items:center;gap:10px}
+h2 svg{width:30px;height:30px;flex:none;color:var(--red)}
+.top{padding-bottom:16px}
+.scene{display:block;width:100%;height:clamp(170px,30vw,300px)}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-34px;position:relative}
+.tk{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgb(20 33 61 / .08)}
+.tk b{display:block;font-size:13px;color:var(--red);font-weight:700}
+.tk .big{font-size:21px;font-weight:900;white-space:nowrap}
+.tk .s{font-size:14px;color:var(--sub)}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--sky);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+.check input:checked+span{opacity:.5;text-decoration:line-through}
+.check span{font-weight:700}
+.check em{display:block;font-style:normal;font-weight:500;font-size:14px;color:var(--sub)}
+.note{background:light-dark(#fde8eb,#2a1420);border-radius:16px;padding:14px 18px;margin:18px 0 0}
+.note b{color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.day{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.day header{background:var(--blue);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.day.zero header{background:var(--sub)}
+.day header b{font-size:20px;font-weight:900}
+.day header span{font-size:14px;opacity:.9}
+.day ol{list-style:none;margin:0;padding:10px 16px 14px}
+.day li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.day li:last-child{border:0}
+.day li i{font-style:normal;font-weight:900;color:var(--blue);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:var(--sky);border-radius:18px;padding:16px 18px}
+.tile h3{margin:0 0 6px;font-size:18px;font-weight:900;display:flex;gap:8px;align-items:center}
+.tile h3 svg{width:22px;height:22px;color:var(--blue);flex:none}
+.tile ul{margin:0;padding-left:1.1em}
+.tile li{margin:3px 0}
+.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.sos div{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}
+.sos b{display:block;font-size:26px;font-weight:900;color:var(--red);white-space:nowrap}
+.sos .wide b{font-size:18px}
+.sos span{font-size:14px;color:var(--sub)}
+details{border-top:1.5px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1.5px solid var(--line)}
+summary{font-weight:900;font-size:18px;cursor:pointer;min-height:32px}
+details ul{margin:8px 0 0;padding-left:1.2em}
+details li{margin:4px 0}
+a{color:var(--blue)}
+.foot{font-size:14px;color:var(--sub);margin:10px 0 0}
+.home{background:var(--blue);color:#fff;border-radius:18px;padding:16px 18px;margin-top:22px}
+.home h3{margin:0 0 10px;font-size:19px;font-weight:900}
+.home .foot{color:#dfe6fb}
+.howto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.howto div{background:rgb(255 255 255 / .12);border-radius:14px;padding:10px 14px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:3px 0}
+@media(max-width:600px){.howto{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.check,.days,.tiles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tickets{grid-template-columns:minmax(0,1fr);margin-top:-24px}.tk{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.flake{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-300px)}to{transform:translateY(40px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 10h14M8 21l2-4M16 21l-2-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1.2" fill="currentColor"/><circle cx="15" cy="13.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 9l2 7 2-5 2 5 2-7M7.5 12h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 7V5a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 01-16 0zM9 8V3M12 8V3M15 8V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3l9 16H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<section class="band top"><div class="wrap">
+  <h1>ソウル 3泊4日<small>2027年2月8日（月）〜11日（木）・3人旅</small></h1>
+</div></section>
+
+<svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-label="雪の降るソウルの街並みと南山タワー">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f8f"/><stop offset="1" stop-color="#e8a0a8"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4f8a"/><stop offset="1" stop-color="#22305e"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#sk)"/>
+  <circle cx="190" cy="80" r="26" fill="#fff4d6" opacity=".85"/>
+  <path d="M0 230 Q200 170 380 210 T800 200 T1200 215 V300 H0Z" fill="#5a6aa6" opacity=".7"/>
+  <path d="M480 240 Q640 120 820 240Z" fill="url(#hill)"/>
+  <path d="M600 160 Q640 140 680 165 Q650 158 640 170 Q628 158 600 160Z" fill="#fff" opacity=".9"/>
+  <g transform="translate(650 40)">
+    <rect x="-3" y="0" width="6" height="40" fill="#e9ecf5"/>
+    <rect x="-6" y="40" width="12" height="70" fill="#dfe4f2"/>
+    <rect x="-6" y="40" width="5" height="70" fill="#b9c1dc"/>
+    <ellipse cx="0" cy="44" rx="18" ry="9" fill="#f4f6fb"/>
+    <ellipse cx="0" cy="48" rx="18" ry="4" fill="#b9c1dc"/>
+    <circle cx="0" cy="-3" r="3.5" fill="#d7263d"/>
+  </g>
+  <g id="city" fill="#1b2650">
+    <rect x="0" y="238" width="70" height="62"/><rect x="74" y="212" width="46" height="88"/><rect x="124" y="226" width="60" height="74"/>
+    <rect x="188" y="196" width="40" height="104"/><rect x="232" y="232" width="70" height="68"/><rect x="306" y="214" width="50" height="86"/>
+    <rect x="360" y="240" width="80" height="60"/><rect x="444" y="222" width="44" height="78"/><rect x="800" y="230" width="60" height="70"/>
+    <rect x="864" y="204" width="44" height="96"/><rect x="912" y="236" width="70" height="64"/><rect x="986" y="218" width="52" height="82"/>
+    <rect x="1042" y="190" width="40" height="110"/><rect x="1086" y="232" width="60" height="68"/><rect x="1150" y="214" width="50" height="86"/>
+    <rect x="492" y="250" width="320" height="50"/>
+  </g>
+  <g fill="#ffd77a" opacity=".85" id="win"></g>
+  <path d="M0 292 H1200 V300 H0Z" fill="#f2f5fc"/>
+  <g fill="#fff" id="snow"></g>
+</svg>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="tickets">
+    <div class="tk"><b>行き 2/8（月）</b><div class="big">関空 8:30 → 金浦 10:30</div><div class="s">Peach MM735・第2ターミナル</div></div>
+    <div class="tk"><b>帰り 2/11（木）</b><div class="big">金浦 17:00 → 関空 18:45</div><div class="s">Peach MM740</div></div>
+    <div class="tk"><b>ソウルの宿 3泊</b><div class="big">サボイホテル</div><div class="s">明洞駅（4号線）から歩いてすぐ</div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <h2><svg><use href="#i-check"/></svg>出発前にやること</h2>
+  <ul class="check" id="todo">
+    <li><label><input type="checkbox" id="t1"><span>入国カード（e-Arrival）を3人分<em>2/6〜2/8に公式サイトで。無料。宿はサボイホテルと書く</em></span></label></li>
+    <li><label><input type="checkbox" id="t2"><span>サボイホテルの予約と日付を確認<em>念のため予約内容を見ておく</em></span></label></li>
+    <li><label><input type="checkbox" id="t3"><span>K-ETAは不要の見込み<em>2027年末まで免除延長と報道。公式サイトでも確認を</em></span></label></li>
+    <li><label><input type="checkbox" id="t4"><span>パスポートの期限<em>残りが6か月以上あると安心</em></span></label></li>
+    <li><label><input type="checkbox" id="t5"><span>前泊ホテルの空港シャトルの時間<em>スターゲイトホテル関西エアポート、2/7（日）15時から</em></span></label></li>
+    <li><label><input type="checkbox" id="t6"><span>eSIMとアプリを入れる<em>NAVER Map、Papago、カカオT、WOWPASS</em></span></label></li>
+  </ul>
+  <p class="note"><b>8日と9日は韓国の旧正月（ソルラル）の連休。</b>市場やデパートは休む日あり、コンビニは営業。景福宮は10日が休みになりそうなので9日に行きます。</p>
+</div></section>
+
+<section class="band" style="background:var(--sky)"><div class="wrap">
+  <h2><svg><use href="#i-cal"/></svg>4日間の予定</h2>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="tiles">
+    <div class="tile"><h3><svg><use href="#i-train"/></svg>空港からホテル</h3><ul><li>空港鉄道AREXでソウル駅、4号線で明洞駅。約40分</li><li>タクシーなら約50分、約2万ウォン。3人なら楽</li></ul></div>
+    <div class="tile"><h3><svg><use href="#i-coin"/></svg>お金</h3><ul><li>WOWPASSが便利（支払い＋交通カード）</li><li>屋台や市場用に少し現金</li><li>お店やタクシーはカードでほぼOK</li></ul></div>
+    <div class="tile"><h3><svg><use href="#i-snow"/></svg>2月の寒さ</h3><ul><li>平均0.7℃、朝晩は氷点下</li><li>ダウン、手袋、マフラー、帽子</li><li>室内は暖かいので重ね着で</li></ul></div>
+    <div class="tile"><h3><svg><use href="#i-bag"/></svg>荷物</h3><ul><li>機内持ち込みは2つ合わせて7kgまで</li><li>預け荷物20kgが1個あり</li><li>モバイルバッテリーは機内へ</li></ul></div>
+    <div class="tile"><h3><svg><use href="#i-phone"/></svg>スマホ</h3><ul><li>eSIMがいちばん手軽</li><li>道案内はGoogleよりNAVER Map</li><li>メニューはPapagoのカメラ翻訳</li></ul></div>
+    <div class="tile"><h3><svg><use href="#i-food"/></svg>食べたいもの</h3><ul><li>広蔵市場：ピンデトック、麻薬キンパ</li><li>明洞：屋台のトッポッキ、ホットク</li><li>寒い日：サムゲタン、ソルロンタン</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2><svg><use href="#i-sos"/></svg>困ったとき</h2>
+  <div class="sos">
+    <div><b>112</b><span>警察</span></div>
+    <div><b>119</b><span>救急・火事</span></div>
+    <div><b>02-1330</b><span>観光案内（日本語・24時間）</span></div>
+    <div class="wide"><b>+82-2-739-7400</b><span>日本大使館 領事部（パスポート紛失など）</span></div>
+    <div class="wide"><b>0120-071-313</b><span>旅行保険 Chubb</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details><summary>フライトと空港の細かいこと</summary><ul>
+    <li>Peachの国際線はアプリでのチェックインなし。出発120分前〜50分前に空港のカウンターか機械で</li>
+    <li>行きは6:30〜7:40、帰りは15:00〜16:10が受付の時間</li>
+    <li>前泊ホテルは2/8朝11時までにチェックアウト。空港には6時ごろ着くと安心</li>
+    <li>機内持ち込みは3辺合計115cm以内、預け荷物は203cm以内</li>
+  </ul></details>
+  <details><summary>ホテルと交通カードの細かいこと</summary><ul>
+    <li>サボイホテル：10, Myeongdong 8na-gil, Jung-gu, Seoul。チェックイン15:00、チェックアウト11:00（予約サイトの掲載情報）</li>
+    <li>着いた日は先に荷物だけ預けられます</li>
+    <li>WOWPASSは発行6,000ウォン。返金はウォンのみ</li>
+    <li>T-moneyのチャージは現金のみ</li>
+  </ul></details>
+  <details><summary>旧正月の営業と観光地の時間</summary><ul>
+    <li>2027年の連休は2/6（土）〜2/8（月）と振替休日の2/9（火）</li>
+    <li>景福宮：2月は9:00〜17:00（入場16:00まで）、大人3,000ウォン、韓服なら無料</li>
+    <li>広蔵市場の屋台通り：9:00〜23:00。連休中の営業は直前に確認を</li>
+    <li>Nソウルタワー展望台：現地で29,000ウォン。営業時間は直前に確認を</li>
+  </ul></details>
+  <div class="home">
+    <h3>スマホのホーム画面に置いておく</h3>
+    <div class="howto">
+      <div><b>iPhone（Safari）</b><ol><li>このページをSafariで開く</li><li>下の共有ボタン（四角から上向きの矢印）</li><li>「ホーム画面に追加」→「追加」</li></ol></div>
+      <div><b>Android（Chrome）</b><ol><li>このページをChromeで開く</li><li>右上の︙メニュー</li><li>「ホーム画面に追加」→「追加」</li></ol></div>
+    </div>
+    <p class="foot">チェックリストの印は、それぞれのスマホにだけ残ります。</p>
+  </div>
+</div></section>
+
+<script>
+{
+const days=[
+  {z:1,d:"前日 2/7（日）",t:"関空近くに前泊",l:[["15:00〜","スターゲイトホテル関西エアポートにチェックイン"],["夜","入国カードを3人分出す"]]},
+  {d:"1日目 2/8（月）",t:"明洞と南山",h:1,l:[["10:30","金浦空港に到着"],["12:00","ホテルに荷物を預ける"],["昼","明洞でランチと買い物"],["夜","Nソウルタワーで夜景、明洞の屋台"]]},
+  {d:"2日目 2/9（火）",t:"王宮と古い街並み",h:1,l:[["午前","景福宮。韓服を着ると無料"],["昼","北村の韓屋村を散歩"],["午後","仁寺洞と益善洞でカフェ"],["夜","弘大でごはん"]]},
+  {d:"3日目 2/10（水）",t:"流行の街と市場",l:[["午前","聖水洞のカフェとお店"],["昼","広蔵市場で食べ歩き"],["夜","東大門とDDP"]]},
+  {d:"4日目 2/11（木）",t:"帰る日",l:[["朝","明洞で朝ごはんと最後の買い物"],["11:00","チェックアウト、荷物を預ける"],["13:30","ホテルを出発"],["14:30","金浦空港に着く"],["17:00","関空へ"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("days").innerHTML=days.map(x=>`<article class="day${x.z?" zero":""}"><header><b>${esc(x.d)}</b><span>${esc(x.t)}${x.h?'<span class="tag">韓国は祝日</span>':""}</span></header><ol>${x.l.map(r=>`<li><i>${esc(r[0])}</i><span>${esc(r[1])}</span></li>`).join("")}</ol></article>`).join("");
+
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const win=document.getElementById("win");let w="";
+document.querySelectorAll("#city rect").forEach(r=>{const x=+r.getAttribute("x"),y=+r.getAttribute("y"),wd=+r.getAttribute("width");for(let yy=y+10;yy<285;yy+=14)for(let xx=x+6;xx<x+wd-8;xx+=12)if(rnd()<.35)w+=`<rect x="${xx}" y="${yy}" width="5" height="6"/>`});
+win.innerHTML=w;
+let f="";for(let i=0;i<70;i++){f+=`<circle class="flake" style="animation-delay:-${(rnd()*9).toFixed(2)}s" cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*280).toFixed(0)}" r="${(1+rnd()*2.2).toFixed(1)}" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`}
+document.getElementById("snow").innerHTML=f;
+
+document.querySelectorAll("#todo input").forEach(c=>{
+  try{c.checked=localStorage.getItem("seoul-"+c.id)==="1"}catch(e){}
+  c.addEventListener("change",()=>{try{localStorage.setItem("seoul-"+c.id,c.checked?"1":"0")}catch(e){}});
+});
+}
+</script>
+</body>
+</html>
