@@ -83,6 +83,24 @@ a{color:var(--blue)}
 .howto div{background:rgb(255 255 255 / .12);border-radius:14px;padding:10px 14px}
 .howto ol{margin:6px 0 0;padding-left:1.3em}
 .howto li{margin:3px 0}
+.eat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eday{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.eday header{background:var(--red);color:#fff;padding:10px 16px;font-weight:900;font-size:18px}
+.spot{padding:10px 16px 12px;border-bottom:1px dashed var(--line)}
+.spot:last-child{border:0}
+.spot .nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.spot b{font-size:17px;font-weight:900}
+.spot b small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
+.spot .when{font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+.spot p{margin:4px 0 6px;font-size:15px}
+.spot .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.ok,.chk{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px}
+.ok{background:var(--sky);color:var(--blue)}
+.chk{border:1.5px solid var(--red);color:var(--red)}
+.map{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--blue);border-radius:99px;padding:2px 12px;min-height:28px;display:inline-flex;align-items:center}
+.tips{margin:16px 0 0;padding-left:1.2em;font-size:15px}
+.tips li{margin:3px 0}
+@media(max-width:720px){.eat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.howto{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.check,.days,.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tickets{grid-template-columns:minmax(0,1fr);margin-top:-24px}.tk{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}}
@@ -163,6 +181,18 @@ a{color:var(--blue)}
   <div class="days" id="days"></div>
 </div></section>
 
+
+<section class="band"><div class="wrap">
+  <h2><svg><use href="#i-food"/></svg>食べるところ</h2>
+  <div class="eat" id="eat"></div>
+  <ul class="tips">
+    <li>「地図」を押すとNAVER Mapで店を探せます</li>
+    <li><span class="ok">年中無休と案内</span>は観光公社などの掲載情報。旧正月の当日だけ休む店もあります</li>
+    <li><span class="chk">連休中は要確認</span>の店は、8日と9日に行く前にNAVER Mapで営業を見ておくと安心</li>
+    <li>時間とお値段は2026年12月に調べたもの。変わることがあります</li>
+  </ul>
+</div></section>
+
 <section class="band"><div class="wrap">
   <div class="tiles">
     <div class="tile"><h3><svg><use href="#i-train"/></svg>空港からホテル</h3><ul><li>空港鉄道AREXでソウル駅、4号線で明洞駅。約40分</li><li>タクシーなら約50分、約2万ウォン。3人なら楽</li></ul></div>
@@ -218,13 +248,36 @@ a{color:var(--blue)}
 {
 const days=[
   {z:1,d:"前日 2/7（日）",t:"関空近くに前泊",l:[["15:00〜","スターゲイトホテル関西エアポートにチェックイン"],["夜","入国カードを3人分出す"]]},
-  {d:"1日目 2/8（月）",t:"明洞と南山",h:1,l:[["10:30","金浦空港に到着"],["12:00","ホテルに荷物を預ける"],["昼","明洞でランチと買い物"],["夜","Nソウルタワーで夜景、明洞の屋台"]]},
-  {d:"2日目 2/9（火）",t:"王宮と古い街並み",h:1,l:[["午前","景福宮。韓服を着ると無料"],["昼","北村の韓屋村を散歩"],["午後","仁寺洞と益善洞でカフェ"],["夜","弘大でごはん"]]},
-  {d:"3日目 2/10（水）",t:"流行の街と市場",l:[["午前","聖水洞のカフェとお店"],["昼","広蔵市場で食べ歩き"],["夜","東大門とDDP"]]},
-  {d:"4日目 2/11（木）",t:"帰る日",l:[["朝","明洞で朝ごはんと最後の買い物"],["11:00","チェックアウト、荷物を預ける"],["13:30","ホテルを出発"],["14:30","金浦空港に着く"],["17:00","関空へ"]]}
+  {d:"1日目 2/8（月）",t:"明洞と南山",h:1,l:[["10:30","金浦空港に到着"],["12:00","ホテルに荷物を預ける"],["昼","明洞でランチ（明洞餃子）と買い物"],["夜","Nソウルタワーで夜景、明洞の屋台"]]},
+  {d:"2日目 2/9（火）",t:"王宮と古い街並み",h:1,l:[["午前","景福宮。韓服を着ると無料"],["昼","土俗村で参鶏湯、北村の韓屋村を散歩"],["午後","仁寺洞と益善洞でカフェ"],["夜","弘大でタッカルビかサムギョプサル"]]},
+  {d:"3日目 2/10（水）",t:"流行の街と市場",l:[["午前","聖水洞のカフェとお店"],["昼","広蔵市場で食べ歩き"],["夜","東大門でタッカンマリ、DDP"]]},
+  {d:"4日目 2/11（木）",t:"帰る日",l:[["朝","明洞で朝ごはん（下東館）と最後の買い物"],["11:00","チェックアウト、荷物を預ける"],["13:30","ホテルを出発"],["14:30","金浦空港に着く"],["17:00","関空へ"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("days").innerHTML=days.map(x=>`<article class="day${x.z?" zero":""}"><header><b>${esc(x.d)}</b><span>${esc(x.t)}${x.h?'<span class="tag">韓国は祝日</span>':""}</span></header><ol>${x.l.map(r=>`<li><i>${esc(r[0])}</i><span>${esc(r[1])}</span></li>`).join("")}</ol></article>`).join("");
+
+const eat=[
+  {d:"1日目 2/8（月）明洞",s:[
+    ["明洞餃子","명동교자 본점","昼ごはん","カルグクス（手打ちうどんのようなスープ麺）とマンドゥ。ニンニクの効いたキムチが名物。ミシュランガイド掲載","10:30〜21:00",1],
+    ["コーヒー韓薬房","커피한약방","カフェ","乙支路3街駅6番出口から歩いて3分ほど。レトロな内装の喫茶店。ハンドドリップと、向かいの惠民堂のケーキ","月〜土 10:00〜22:00、日 11:00〜20:00",0]]},
+  {d:"2日目 2/9（火）景福宮〜弘大",s:[
+    ["土俗村参鶏湯","토속촌 삼계탕","昼ごはん","景福宮のすぐ西。寒い日にうれしい参鶏湯の有名店。2024年の旧正月も通常営業だった","10:00〜22:00",1],
+    ["オニオン安国","어니언 안국","カフェ","北村の入口にある韓屋カフェ。粉砂糖の山のようなパン「パンドーロ」と塩パンが人気","平日 7:00〜22:00、週末 9:00〜22:00",1],
+    ["青水堂","청수당","カフェ","益善洞の路地にあるカフェ。石のドリッパーで淹れるコーヒーとスフレ","10:30〜21:00（2023年の記事）",0],
+    ["チャンイン タッカルビ","잔인닭갈비","夜ごはん","弘大入口駅9番出口の近く。鉄板で鶏と野菜を炒めるタッカルビ。3人で囲める","11:30〜24:00",0],
+    ["ムセ キムチサムギョプ","무쇠김치삼겹","夜ごはん","同じく9番出口から10分ほど。豚バラとキムチを鉄板で焼く店","15:00〜24:00",0]]},
+  {d:"3日目 2/10（水）聖水・広蔵市場・東大門",s:[
+    ["オニオン聖水","어니언 성수","カフェ","聖水駅2番出口から2分。古い工場を生かしたカフェの元祖。パンは昼すぎに売り切れることも","時間は行く前に確認",2],
+    ["大林倉庫","대림창고","カフェ","大きな倉庫を使ったギャラリーカフェ。休みは旧正月と秋夕の当日だけ","11:00〜22:00",2],
+    ["スニネ ピンデトック","순희네 빈대떡","昼ごはん","広蔵市場の名物。目の前で揚げる緑豆のピンデトック（5,000ウォン）と麻薬キンパ（3,000ウォン）","市場の時間に合わせて営業",2],
+    ["プチョン ユッケ","부촌육회","昼ごはん","広蔵市場のユッケ通りにある生の牛肉ユッケの店。ご飯と食べるならユッケビビンバ。ミシュランガイド掲載","10:00〜21:00",2],
+    ["陳玉華ハルメ元祖タッカンマリ","진옥화할매원조닭한마리","夜ごはん","東大門。丸ごとの鶏を鍋で煮て、最後に麺を入れる。冬にぴったり","10:30〜翌1:00",1]]},
+  {d:"4日目 2/11（木）明洞",s:[
+    ["下東館","하동관","朝ごはん","明洞の老舗コムタン（牛のスープ）。スープがなくなると早じまい。ミシュランガイド掲載","7:00〜16:00、日曜休み",2],
+    ["武橋洞プゴクッチプ","무교동북어국집","朝ごはん","干しダラのやさしいスープ一品だけの店。ご飯とキムチはおかわり自由。明洞から歩ける","平日 7:00〜20:00",2]]}
+];
+const tag=k=>k===1?'<span class="ok">年中無休と案内</span>':k===0?'<span class="chk">連休中は要確認</span>':"";
+document.getElementById("eat").innerHTML=eat.map(x=>`<article class="eday"><header>${esc(x.d)}</header>${x.s.map(r=>`<div class="spot"><div class="nm"><b>${esc(r[0])}<small lang="ko">${esc(r[1])}</small></b><span class="when">${esc(r[2])}</span></div><p>${esc(r[3])}</p><div class="meta"><span>${esc(r[4])}</span>${tag(r[5])}<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(r[1])}" target="_blank" rel="noopener">地図</a></div></div>`).join("")}</article>`).join("");
 
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 const win=document.getElementById("win");let w="";
